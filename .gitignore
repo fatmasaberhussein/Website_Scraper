@@ -1,2 +1,21 @@
+
+# Virtual Environment
 .venv/
+
+# IDE Settings
 .vscode/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Generated output
+books.csv

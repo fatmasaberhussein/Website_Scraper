@@ -1,265 +1,241 @@
-# Website Scraper
+
+# Website Scraper V2
 # أداة استخراج بيانات من مواقع الويب
 
-## 📌 Project Description
-## 📌 وصف المشروع
+A Python web scraping project that extracts book information from all available pages of [Books to Scrape](https://books.toscrape.com/), displays the results, and saves them to a CSV file.
 
-## 🎯 Project Goal
-## 🎯 هدف المشروع
+مشروع لاستخراج بيانات الكتب باستخدام Python من جميع صفحات موقع Books to Scrape، وعرض النتائج وحفظها في ملف CSV.
 
-## 🛠️ Technologies Used
-## 🛠️ التقنيات المستخدمة
+## 📌 Project Description | وصف المشروع
 
-## 📦 Requirements
-## 📦 متطلبات المشروع
+Website Scraper is a Python project that collects book information from a website using HTTP requests and HTML parsing.
 
-## ⚙️ How It Works
-## ⚙️ كيف يعمل المشروع
+The project uses Requests to retrieve web pages and BeautifulSoup to extract book information.
 
-## ▶️ How to Run
-## ▶️ كيفية تشغيل المشروع
+أداة Website Scraper هي مشروع Python لجمع بيانات الكتب من موقع ويب، باستخدام طلبات HTTP وتحليل صفحات HTML.
 
-## 📊 Data Extracted
-## 📊 البيانات المستخرجة
+يستخدم المشروع مكتبة Requests لجلب صفحات الموقع، ومكتبة BeautifulSoup لاستخراج بيانات الكتب.
 
-## 🧠 What I Learned
-## 🧠 ما تعلمته
+## 🎯 Project Features | مميزات المشروع
 
-## 🔮 Future Improvements
-## 🔮 التحسينات المستقبلية  
+- Extracts book information from all available pages.
+- Automatically navigates through pagination.
+- Extracts book titles, prices, and ratings.
+- Handles common request and connection errors.
+- Displays extracted data in the terminal.
+- Saves extracted data into a CSV file.
+- Includes automated tests using pytest.
 
-# Website Scraper
+---
 
-**أداة استخراج بيانات من مواقع الويب**
+- استخراج بيانات الكتب من جميع الصفحات المتاحة.
+- الانتقال تلقائيًا بين صفحات الموقع.
+- استخراج عناوين الكتب وأسعارها وتقييماتها.
+- التعامل مع أخطاء الاتصال وطلبات HTTP الشائعة.
+- عرض البيانات المستخرجة في نافذة الأوامر.
+- حفظ البيانات في ملف CSV.
+- يحتوي المشروع على اختبارات آلية باستخدام pytest.
 
-A simple Python web scraping project that extracts book information from the first page of Books to Scrape.
-**مشروع بسيط لاستخراج بيانات من الويب باستخدام Python، ويستخرج معلومات الكتب من الصفحة الأولى لموقع Books to Scrape.**
+## 🛠️ Technologies Used | التقنيات المستخدمة
 
-## 📌 Project Description
+- Python 3.14
+- Requests
+- BeautifulSoup4
+- CSV
+- HTML
+- Git
+- GitHub
+- pytest (for testing)
 
-**وصف المشروع**
+## 📦 Requirements | متطلبات المشروع
 
-This project uses Python to send an HTTP request to a website, retrieve its HTML content, parse the page with BeautifulSoup, and extract useful information from each book.
-**يستخدم هذا المشروع Python لإرسال طلب HTTP إلى موقع ويب، واستقبال محتوى HTML الخاص به، وتحليل الصفحة باستخدام BeautifulSoup، واستخراج معلومات مفيدة من كل كتاب.**
+The required packages are listed in `requirements.txt`:
 
-### The scraper currently collects:
+- `requests`
+- `beautifulsoup4`
 
-**أداة الاستخراج تجمع حاليًا:**
+For running the automated tests, install pytest separately:
 
-* Book title
-  **عنوان الكتاب**
+```bash
+python -m pip install pytest
+```
 
-* Book price
-  **سعر الكتاب**
+الحزم الأساسية موجودة في ملف `requirements.txt`.
 
-* Book rating
-  **تقييم الكتاب**
+لتشغيل الاختبارات الآلية، يجب تثبيت pytest بشكل منفصل.
 
-## 🎯 Project Goal
+## ⚙️ How It Works | كيف يعمل المشروع
 
-**هدف المشروع**
+1. Defines the website starting URL.
+2. Sends HTTP requests using Requests.
+3. Handles request errors and detects response encoding.
+4. Parses the HTML content using BeautifulSoup.
+5. Extracts the title, price, and rating of each book.
+6. Finds the next page automatically.
+7. Repeats the process until all available pages are processed.
+8. Displays the extracted information.
+9. Saves the collected data into `books.csv`.
 
-The goal of this project is to practice the fundamentals of web scraping with Python and understand how to:
-**الهدف من هذا المشروع هو التدريب على أساسيات استخراج البيانات من الويب باستخدام Python وفهم كيفية:**
+---
 
-* Send HTTP requests using `requests`
-  **إرسال طلبات HTTP باستخدام مكتبة `requests`**
+1. تحديد رابط بداية الموقع.
+2. إرسال طلبات HTTP باستخدام Requests.
+3. معالجة أخطاء الطلبات واكتشاف ترميز الاستجابة.
+4. تحليل HTML باستخدام BeautifulSoup.
+5. استخراج عنوان الكتاب وسعره وتقييمه.
+6. العثور تلقائيًا على رابط الصفحة التالية.
+7. تكرار العملية حتى الانتهاء من جميع الصفحات المتاحة.
+8. عرض البيانات المستخرجة.
+9. حفظ البيانات في ملف `books.csv`.
 
-* Read and parse HTML content
-  **قراءة وتحليل محتوى HTML**
+## ▶️ How to Run | كيفية تشغيل المشروع
 
-* Inspect HTML elements and identify the required tags and attributes
-  **فحص عناصر HTML وتحديد الـ Tags والـ Attributes المطلوبة**
+### 1. Clone the repository | استنساخ المشروع
 
-* Extract specific data using BeautifulSoup
-  **استخراج بيانات محددة باستخدام BeautifulSoup**
+```bash
+git clone https://github.com/fatmasaberhussein/Website_Scraper.git
+cd Website_Scraper
+```
 
-* Loop through multiple items
-  **التكرار على عدة عناصر باستخدام Loop**
+### 2. Create a virtual environment | إنشاء بيئة افتراضية
 
-* Handle text encoding
-  **التعامل مع ترميز النصوص**
+```bash
+python -m venv .venv
+```
 
-* Organize a Python project using a virtual environment
-  **تنظيم مشروع Python باستخدام بيئة افتراضية**
+### 3. Activate the environment on Windows | تفعيل البيئة على Windows
 
-## 🛠️ Technologies Used
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-**التقنيات المستخدمة**
+### 4. Install dependencies | تثبيت المكتبات
 
-* Python 3.14
-  **لغة Python الإصدار 3.14**
+```bash
+python -m pip install -r requirements.txt
+```
 
-* Requests
-  **مكتبة Requests لإرسال طلبات HTTP**
+### 5. Run the scraper | تشغيل أداة الاستخراج
 
-* BeautifulSoup4
-  **مكتبة BeautifulSoup4 لتحليل HTML واستخراج البيانات**
+```bash
+python scraper.py
+```
 
-* HTML
-  **لغة بناء صفحات الويب**
+The program displays the extracted books and saves the results to `books.csv` in the project directory.
 
-* Git
-  **نظام التحكم في الإصدارات Git**
+يعرض البرنامج بيانات الكتب المستخرجة ويحفظها في ملف `books.csv` داخل مجلد المشروع.
 
-* GitHub
-  **منصة استضافة وإدارة المشاريع البرمجية GitHub**
+## 📊 Data Extracted | البيانات المستخرجة
 
-## 📦 Requirements
+The scraper collects the following information for each book:
 
-**متطلبات المشروع**
+- `title`: Book title
+- `price`: Book price
+- `rating`: Book rating
 
-The project uses the following Python packages:
-**يستخدم المشروع حزم Python التالية:**
+يجمع المشروع البيانات التالية لكل كتاب:
 
-* `requests`
-  **مكتبة requests**
+- `title`: عنوان الكتاب
+- `price`: سعر الكتاب
+- `rating`: تقييم الكتاب
 
-* `beautifulsoup4`
-  **مكتبة beautifulsoup4**
+In the current test run, the scraper successfully extracted 1,000 books from the available pages of Books to Scrape.
 
-The package versions are listed in `requirements.txt`.
-**إصدارات الحزم موجودة في ملف `requirements.txt`.**
+في آخر تشغيل تجريبي، نجح المشروع في استخراج 1000 كتاب من صفحات الموقع المتاحة.
 
-## ⚙️ How It Works
+The number of extracted books may change if the website content changes.
 
-**كيف يعمل المشروع**
+قد يتغير عدد الكتب المستخرجة إذا تغير محتوى الموقع.
 
-The scraper follows these main steps:
-**تتبع أداة الاستخراج الخطوات الرئيسية التالية:**
+## 💾 CSV Export | حفظ البيانات
 
-1. Define the website URL.
-   **تحديد رابط الموقع.**
+The extracted data is saved in:
 
-2. Send a request to the website using `requests`.
-   **إرسال طلب إلى الموقع باستخدام `requests`.**
+```text
+books.csv
+```
 
-3. Detect the response encoding.
-   **اكتشاف ترميز الاستجابة.**
+The CSV file uses UTF-8 with BOM encoding (`utf-8-sig`) to improve compatibility with spreadsheet applications such as Microsoft Excel.
 
-4. Parse the HTML using `BeautifulSoup`.
-   **تحليل HTML باستخدام `BeautifulSoup`.**
+يُحفظ الملف بترميز UTF-8 مع BOM لتحسين توافقه مع برامج الجداول الإلكترونية مثل Microsoft Excel.
 
-5. Find all book elements on the page.
-   **العثور على جميع عناصر الكتب الموجودة في الصفحة.**
+## 🧪 Testing | الاختبارات
 
-6. Loop through each book.
-   **التكرار على كل كتاب.**
+The project includes automated tests covering the main scraping functionality, pagination, error handling, and CSV export.
 
-7. Extract the title, price, and rating.
-   **استخراج العنوان والسعر والتقييم.**
+Run the tests using:
 
-8. Display the extracted information in the terminal.
-   **عرض البيانات المستخرجة في الـ Terminal.**
+```bash
+python -m pytest -v
+```
 
-## ▶️ How to Run
+يحتوي المشروع على اختبارات آلية تغطي وظائف استخراج البيانات، والتنقل بين الصفحات، ومعالجة الأخطاء، وحفظ CSV.
 
-**كيفية تشغيل المشروع**
+لتشغيل الاختبارات:
 
-Clone the repository:
-**استنسخ المستودع:**
+```bash
+python -m pytest -v
+```
 
-`git clone https://github.com/fatmasaberhussein/Website_Scraper.git`
+The current development version has passed 21 automated tests.
 
-Move into the project directory:
-**انتقل إلى مجلد المشروع:**
+اجتاز إصدار التطوير الحالي 21 اختبارًا آليًا.
 
-`cd Website_Scraper`
+## 📁 Project Structure | هيكل المشروع
 
-Create a virtual environment:
-**أنشئ بيئة افتراضية:**
+```text
+Website_Scraper/
+│
+├── scraper.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── books.csv
+│
+└── tests/
+    └── test_scraper.py
+```
 
-`python -m venv .venv`
-
-Activate the virtual environment on Windows PowerShell:
-**فعّل البيئة الافتراضية على Windows PowerShell:**
-
-`.venv\Scripts\Activate.ps1`
-
-Install the required packages:
-**ثبّت الحزم المطلوبة:**
-
-`python -m pip install -r requirements.txt`
-
-Run the scraper:
-**شغّل أداة استخراج البيانات:**
-
-`python scraper.py`
-
-## 📊 Data Extracted
-
-**البيانات المستخرجة**
-
-For each book, the scraper displays:
-**يعرض الـ Scraper لكل كتاب:**
-
-`Title: A Light in the Attic`
-**العنوان: A Light in the Attic**
-
-`Price: £51.77`
-**السعر: £51.77**
-
-`Rating: Three`
-**التقييم: Three**
-
-The current version extracts 20 books from the first page of the website.
-**الإصدار الحالي يستخرج 20 كتابًا من الصفحة الأولى للموقع.**
-
-## 🧠 What I Learned
-
-**ما تعلمته**
+## 🧠 What I Learned | ما تعلمته
 
 Through this project, I practiced:
-**من خلال هذا المشروع، تدربت على:**
 
-* Working with HTTP requests
-  **التعامل مع طلبات HTTP**
+- Sending HTTP requests.
+- Parsing HTML with BeautifulSoup.
+- Extracting structured information from web pages.
+- Handling pagination.
+- Managing request and connection errors.
+- Saving structured data into CSV files.
+- Writing automated tests with pytest.
+- Organizing and improving a Python project.
+- Using Git and GitHub for version control.
 
-* Understanding HTML structure
-  **فهم هيكل HTML**
+من خلال المشروع، تدربت على:
 
-* Using browser Inspect tools to locate data
-  **استخدام أدوات Inspect في المتصفح لتحديد أماكن البيانات**
+- إرسال طلبات HTTP.
+- تحليل HTML باستخدام BeautifulSoup.
+- استخراج البيانات المنظمة من صفحات الويب.
+- التعامل مع تعدد الصفحات.
+- معالجة أخطاء الاتصال والطلبات.
+- حفظ البيانات في ملفات CSV.
+- كتابة الاختبارات الآلية باستخدام pytest.
+- تنظيم وتطوير مشاريع Python.
+- استخدام Git وGitHub لإدارة إصدارات المشروع.
 
-* Finding HTML elements with BeautifulSoup
-  **العثور على عناصر HTML باستخدام BeautifulSoup**
+## 🔮 Future Improvements | التحسينات المستقبلية
 
-* Working with tags and attributes
-  **التعامل مع الـ Tags والـ Attributes**
+Possible future improvements:
 
-* Using loops to process multiple elements
-  **استخدام Loops لمعالجة عدة عناصر**
+- Allow users to specify a custom website URL.
+- Allow users to choose which information to extract.
+- Add command-line options.
+- Support exporting data to additional formats.
+- Improve logging and reporting.
 
-* Understanding text encoding
-  **فهم ترميز النصوص**
+تحسينات مستقبلية ممكنة:
 
-* Using virtual environments
-  **استخدام البيئات الافتراضية**
-
-* Managing dependencies with `requirements.txt`
-  **إدارة الاعتماديات باستخدام `requirements.txt`**
-
-* Using Git and GitHub to version and publish a project
-  **استخدام Git وGitHub لإدارة إصدارات المشروع ونشره**
-
-## 🔮 Future Improvements
-
-**التحسينات المستقبلية**
-
-Possible future improvements include:
-**تشمل التحسينات المستقبلية المحتملة:**
-
-* Scraping multiple pages
-  **استخراج البيانات من عدة صفحات**
-
-* Saving the extracted data to a CSV file
-  **حفظ البيانات المستخرجة في ملف CSV**
-
-* Adding error handling
-  **إضافة معالجة للأخطاء**
-
-* Allowing the user to choose what data to extract
-  **السماح للمستخدم باختيار البيانات التي يريد استخراجها**
-
-* Improving the project structure
-  **تحسين هيكل المشروع**
+- السماح للمستخدم بإدخال رابط موقع مخصص.
+- إتاحة اختيار البيانات المطلوب استخراجها.
+- إضافة خيارات للتحكم من خلال سطر الأوامر.
+- دعم تصدير البيانات إلى صيغ أخرى.
+- تحسين نظام تسجيل الأخطاء والتقارير.
